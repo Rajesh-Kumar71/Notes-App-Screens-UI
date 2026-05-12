@@ -1,98 +1,193 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useState } from "react";
+import {
+  Pressable,
+  StyleSheet,
+  Switch,
+  Text,
+  useColorScheme,
+  useWindowDimensions,
+  View,
+} from "react-native";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+import { NotesListingScreen } from "../components/NotesListingScreen";
+import { NoteEditorScreen } from "../components/NoteEditorScreen";
 
 export default function HomeScreen() {
+  const systemTheme = useColorScheme();
+  const { width } = useWindowDimensions();
+
+  const [isDarkMode, setIsDarkMode] = useState(systemTheme === "dark");
+  const [activeScreen, setActiveScreen] = useState<"list" | "editor">("list");
+
+  const contentWidth = width > 700 ? 620 : "100%";
+
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <View style={[styles.screen, isDarkMode && styles.darkScreen]}>
+      <View style={[styles.content, { width: contentWidth }]}>
+        <Text style={[styles.title, isDarkMode && styles.darkTitle]}>
+          Notes App Screens UI
+        </Text>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        <Text style={[styles.subtitle, isDarkMode && styles.darkSubtitle]}>
+          Peer Review Assignment
+        </Text>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+        <View style={styles.themeRow}>
+          <Text style={[styles.themeText, isDarkMode && styles.darkThemeText]}>
+            {isDarkMode ? "Dark Mode" : "Light Mode"}
+          </Text>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+          <Switch value={isDarkMode} onValueChange={setIsDarkMode} />
+        </View>
+
+        <View style={styles.screenSwitch}>
+          <Pressable
+            style={[
+              styles.switchButton,
+              activeScreen === "list" ? styles.activeSwitchButton : null,
+              activeScreen === "list"
+                ? isDarkMode && styles.darkActiveSwitchButton
+                : null,
+            ]}
+            onPress={() => setActiveScreen("list")}
+          >
+            <Text
+              style={[
+                styles.switchButtonText,
+                activeScreen === "list" && styles.activeSwitchButtonText,
+                isDarkMode && styles.darkSwitchButtonText,
+              ]}
+            >
+              Notes List
+            </Text>
+          </Pressable>
+
+          <Pressable
+            style={[
+              styles.switchButton,
+              activeScreen === "editor" ? styles.activeSwitchButton : null,
+              activeScreen === "editor" && isDarkMode
+                ? styles.darkActiveSwitchButton
+                : null,
+            ]}
+            onPress={() => setActiveScreen("editor")}
+          >
+            <Text
+              style={[
+                styles.switchButtonText,
+                activeScreen === "editor" && styles.activeSwitchButtonText,
+                isDarkMode && styles.darkSwitchButtonText,
+              ]}
+            >
+              Editor
+            </Text>
+          </Pressable>
+        </View>
+        {activeScreen === "list" && (
+          <NotesListingScreen isDarkMode={isDarkMode} />
+        )}
+        {activeScreen === "editor" && (
+          <NoteEditorScreen isDarkMode={isDarkMode} />
+        )}
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    justifyContent: "flex-start",
+    paddingHorizontal: 24,
+    paddingTop: 64,
+    backgroundColor: "#F8FAFC",
   },
-  safeArea: {
+
+  darkScreen: {
+    backgroundColor: "#0F172A",
+  },
+
+  content: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    alignItems: "center",
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
+
   title: {
-    textAlign: 'center',
+    fontSize: 26,
+    fontWeight: "700",
+    color: "#111827",
+    textAlign: "center",
   },
-  code: {
-    textTransform: 'uppercase',
+
+  darkTitle: {
+    color: "#F8FAFC",
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+
+  subtitle: {
+    marginTop: 8,
+    fontSize: 16,
+    color: "#6B7280",
+    textAlign: "center",
+  },
+
+  darkSubtitle: {
+    color: "#CBD5E1",
+  },
+
+  themeRow: {
+    marginTop: 24,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+  },
+
+  themeText: {
+    fontSize: 15,
+    fontWeight: "600",
+    color: "#374151",
+  },
+
+  darkThemeText: {
+    color: "#E5E7EB",
+  },
+
+  screenSwitch: {
+    marginTop: 24,
+    width: "100%",
+    flexDirection: "row",
+    padding: 4,
+    borderRadius: 18,
+    backgroundColor: "#E5E7EB",
+  },
+
+  switchButton: {
+    flex: 1,
+    paddingVertical: 12,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  switchButtonText: {
+    fontSize: 14,
+    fontWeight: "700",
+    color: "#475569",
+  },
+
+  activeSwitchButtonText: {
+    color: "#4F46E5",
+  },
+
+  darkSwitchButtonText: {
+    color: "#CBD5E1",
+  },
+
+  activeSwitchButton: {
+    backgroundColor: "#FFFFFF",
+  },
+
+  darkActiveSwitchButton: {
+    backgroundColor: "#1E293B",
   },
 });

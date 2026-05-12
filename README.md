@@ -1,56 +1,120 @@
-# Welcome to your Expo app 👋
+# Notes App Screens UI
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A clean and responsive Notes App UI built with React Native and Expo for the Mobile Development Cohort peer review assignment.
 
-## Get started
+This project focuses on UI screen design, React Native core components, responsive layout, dark/light theme handling, and clean styling practices.
 
-1. Install dependencies
+## Screens Included
 
-   ```bash
-   npm install
-   ```
+![Notes List Light](./screenshots/notes_list_light.png)
+![Notes List Dark](./screenshots/notes_list_dark.png)
+![Editor Light](./screenshots/editor_light.png)
+![Editor Dark](./screenshots/editor_dark.png)
 
-2. Start the app
+### 1. Notes Listing Screen
 
-   ```bash
-   npx expo start
-   ```
+The Notes Listing Screen displays sample notes in a clean scrollable list.
 
-In the output, you'll find options to open the app in a
+Features included:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Notes displayed using `FlatList`
+- Search/filter input using `TextInput`
+- Note cards wrapped inside `Pressable`
+- Note title, short preview, date, and tag
+- Dark/light mode toggle using `Switch`
+- Clean spacing, readable typography, and card-based layout
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### 2. Note Editor Screen
 
-## Get a fresh project
+The Note Editor Screen is designed for creating or editing a note.
 
-When you're ready, run:
+Features included:
+
+- Note title input using `TextInput`
+- Multiline note body input using `TextInput`
+- `KeyboardAvoidingView` to prevent keyboard overlap
+- Header section using `ImageBackground`
+- Back button using `Pressable`
+- Save button using `Pressable`
+- Comfortable layout for long-form note writing
+
+## Components Used
+
+This project uses the following React Native core components:
+
+- `View`
+- `Text`
+- `TextInput`
+- `FlatList`
+- `Pressable`
+- `Switch`
+- `KeyboardAvoidingView`
+- `ImageBackground`
+- `Platform`
+- `ScrollView`
+
+## Hooks Used
+
+The following React and React Native hooks are used:
+
+- `useState`
+- `useMemo`
+- `useColorScheme`
+- `useWindowDimensions`
+
+## Styling
+
+All styling is written using:
+
+- `StyleSheet.create()`
+- `StyleSheet.flatten()`
+
+The UI supports both light and dark themes and adapts to different screen sizes using `useWindowDimensions()`.
+
+## UI Enhancements
+
+Additional UI improvements added:
+
+- Manual dark/light mode toggle
+- Search filtering for sample notes
+- Empty state for search results
+- Responsive content width for larger screens
+- Clean card layout with tags and dates
+- Image-based editor header
+- Polished mobile-first spacing and typography
+
+## Tech Stack
+
+- React Native
+- Expo
+- TypeScript
+
+## How to Run
+
+Install dependencies:
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Start the Expo development server:
 
-### Other setup steps
+```bash
+npx expo start
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Run on mobile:
 
-## Learn more
+```txt
+Scan the QR code using Expo Go.
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Run on web:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npx expo start --web
+```
 
-## Join the community
+## Project Type
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+This is a UI-only assignment project.
